@@ -1,14 +1,16 @@
-import { defineConfig } from 'vite'
-import react from '@vitejs/plugin-react'
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 
 export default defineConfig({
   plugins: [react()],
   server: {
-    host: '0.0.0.0',
+    host: "0.0.0.0",
     port: 5000,
-    allowedHosts: ['all'],
+    allowedHosts: [
+      "68d116fd-56cf-4fce-a488-c222bcd4adc2-00-d7wl3mos5jfj.janeway.replit.dev",
+    ],
   },
   build: {
-    outDir: 'dist',
+    outDir: "dist",
   },
-})
+});

@@ -46,8 +46,12 @@ const Sidebar = () => {
       {/* Header */}
       <div className="p-4 border-b border-white/10">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 bg-white rounded-full flex items-center justify-center">
-            <span className="text-primary font-bold text-sm">AC</span>
+          <div className="w-10 h-10">
+            <img 
+              src="/atlas-cnb-logo.png" 
+              alt="Atlas CNB Logo" 
+              className="w-full h-full object-contain"
+            />
           </div>
           <div>
             <h1 className="font-semibold">Atlas CNB Support</h1>

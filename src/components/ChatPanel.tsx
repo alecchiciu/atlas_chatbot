@@ -45,8 +45,12 @@ const ChatPanel = () => {
         {/* Welcome content */}
         <div className="flex-1 flex items-center justify-center p-8">
           <div className="max-w-md text-center">
-            <div className="w-16 h-16 bg-primary rounded-full mx-auto mb-6 flex items-center justify-center">
-              <span className="text-white font-bold text-xl">AC</span>
+            <div className="w-16 h-16 mx-auto mb-6">
+              <img 
+                src="/atlas-cnb-logo.png" 
+                alt="Atlas CNB Logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <h2 className="text-2xl font-bold text-text mb-4">Welcome to Atlas CNB Support</h2>
             <p className="text-text-muted mb-8 leading-relaxed">

@@ -22,8 +22,12 @@ const LoginPage = () => {
       <div className="w-full max-w-md">
         <div className="bg-surface rounded-xl shadow-lg p-8 border border-border">
           <div className="text-center mb-8">
-            <div className="w-16 h-16 bg-primary rounded-full mx-auto mb-4 flex items-center justify-center">
-              <span className="text-white font-bold text-xl">AC</span>
+            <div className="w-16 h-16 mx-auto mb-4">
+              <img 
+                src="/atlas-cnb-logo.png" 
+                alt="Atlas CNB Logo" 
+                className="w-full h-full object-contain"
+              />
             </div>
             <h1 className="text-2xl font-bold text-text mb-2">Welcome to Atlas CNB</h1>
             <p className="text-text-muted">Please enter your details to continue</p>
