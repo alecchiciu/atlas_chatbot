@@ -1,0 +1,126 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+:root {
+  /* Theme colors extracted from the design */
+  --color-primary: 55 70 120; /* Dark blue from sidebar */
+  --color-secondary: 45 60 110; /* Slightly darker blue */
+  --color-accent: 99 102 241; /* Accent blue */
+  --color-background: 249 250 251; /* Light gray background */
+  --color-surface: 255 255 255; /* White surfaces */
+  --color-text: 31 41 55; /* Dark gray text */
+  --color-text-muted: 107 114 128; /* Muted gray text */
+  --color-border: 229 231 235; /* Light border */
+  --color-ring: 99 102 241; /* Focus ring color */
+
+  /* Sidebar specific */
+  --color-sidebar-bg: 45 58 108; /* Dark blue sidebar background */
+  --color-sidebar-text: 255 255 255; /* White text on sidebar */
+  --color-sidebar-muted: 156 163 175; /* Muted text on sidebar */
+  --color-sidebar-hover: 55 68 118; /* Hover state for sidebar items */
+}
+
+/* Base styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(var(--color-border));
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(var(--color-text-muted));
+}
+
+/* Focus styles */
+.focus-ring {
+  @apply focus:outline-none focus:ring-2 focus:ring-accent/50 focus:ring-offset-2;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply bg-primary text-white hover:bg-primary/90 focus-ring;
+}
+
+.btn-secondary {
+  @apply bg-surface text-text border border-border hover:bg-gray-50 focus-ring;
+}
+
+.btn-ghost {
+  @apply bg-transparent text-text hover:bg-surface focus-ring;
+}
+
+/* Sidebar styles */
+.sidebar-bg {
+  background: linear-gradient(180deg, rgb(var(--color-sidebar-bg)), rgb(var(--color-secondary)));
+}
+
+/* Chat bubble styles */
+.message-user {
+  @apply bg-primary text-white ml-auto max-w-[80%];
+}
+
+.message-assistant {
+  @apply bg-surface text-text border border-border mr-auto max-w-[80%];
+}
+
+/* Animation utilities */
+.slide-in-left {
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.slide-in-right {
+  animation: slideInRight 0.3s ease-out;
+}
+
+@keyframes slideInLeft {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
