@@ -31,8 +31,7 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
     });
 
     try {
-      // TODO: Replace with actual n8n webhook URL from environment
-      const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL || 'http://localhost:5678/webhook/chat';
+      const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
       
       const response = await fetch(webhookUrl, {
         method: 'POST',
