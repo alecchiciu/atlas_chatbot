@@ -32,8 +32,8 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
       });
 
       try {
-        // Send message to backend server which will proxy to n8n
-        const response = await fetch("/api/chat", {
+        // Send message to backend server which will proxy to backend server
+        const response = await fetch("http://localhost:3001/api/chat", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -53,7 +53,9 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
               "Sorry, I didn't receive a proper response. Please try again.",
           });
         } else {
-          const errorData = await response.json().catch(() => ({ error: "Unknown error" }));
+          const errorData = await response
+            .json()
+            .catch(() => ({ error: "Unknown error" }));
           throw new Error(errorData.error || "Network response was not ok");
         }
       } catch (error) {
