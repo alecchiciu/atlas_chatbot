@@ -1,71 +1,78 @@
-import { useState, useRef, useCallback } from 'react';
-import useAppStore from '../stores/useAppStore';
+import { useState, useRef, useCallback } from "react";
+import useAppStore from "../stores/useAppStore";
 
 interface MessageInputProps {
   conversationId: string;
 }
 
 const MessageInput = ({ conversationId }: MessageInputProps) => {
-  const [message, setMessage] = useState('');
+  const [message, setMessage] = useState("");
   const [isRecording, setIsRecording] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
   const mediaRecorderRef = useRef<MediaRecorder | null>(null);
-  
+
   const { addMessage, isOnline } = useAppStore();
 
-  const handleSubmit = useCallback(async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    
-    if (!message.trim() || isLoading || !isOnline) return;
+  const handleSubmit = useCallback(
+    async (e?: React.FormEvent) => {
+      if (e) e.preventDefault();
 
-    const userMessage = message.trim();
-    setMessage('');
-    setIsLoading(true);
+      if (!message.trim() || isLoading || !isOnline) return;
 
-    // Add user message
-    addMessage(conversationId, {
-      role: 'user',
-      content: userMessage,
-    });
+      const userMessage = message.trim();
+      setMessage("");
+      setIsLoading(true);
 
-    try {
-      const webhookUrl = import.meta.env.VITE_N8N_WEBHOOK_URL;
-      
-      const response = await fetch(webhookUrl, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          message: userMessage,
-          conversationId,
-        }),
-      });
-
-      if (response.ok) {
-        const data = await response.text();
-        addMessage(conversationId, {
-          role: 'assistant',
-          content: data || 'Sorry, I didn\'t receive a proper response. Please try again.',
-        });
-      } else {
-        throw new Error('Network response was not ok');
-      }
-    } catch (error) {
-      console.error('Error sending message:', error);
+      // Add user message
       addMessage(conversationId, {
-        role: 'assistant',
-        content: 'I\'m sorry, I\'m having trouble connecting right now. Please try again later.',
+        role: "user",
+        content: userMessage,
       });
-    } finally {
-      setIsLoading(false);
-    }
-  }, [message, isLoading, isOnline, conversationId, addMessage]);
+
+      try {
+        const webhookUrl =
+          "http://localhost:5678/webhook-test/ff96b6c0-26c1-491c-ba37-5f97bf21871e";
+
+        const response = await fetch(webhookUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+          },
+          body: JSON.stringify({
+            message: userMessage,
+            conversationId,
+          }),
+        });
+
+        if (response.ok) {
+          const data = await response.text();
+          addMessage(conversationId, {
+            role: "assistant",
+            content:
+              data ||
+              "Sorry, I didn't receive a proper response. Please try again.",
+          });
+        } else {
+          throw new Error("Network response was not ok");
+        }
+      } catch (error) {
+        console.error("Error sending message:", error);
+        addMessage(conversationId, {
+          role: "assistant",
+          content:
+            "I'm sorry, I'm having trouble connecting right now. Please try again later.",
+        });
+      } finally {
+        setIsLoading(false);
+      }
+    },
+    [message, isLoading, isOnline, conversationId, addMessage],
+  );
 
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === 'Enter' && !e.shiftKey) {
+    if (e.key === "Enter" && !e.shiftKey) {
       e.preventDefault();
       handleSubmit();
     }
@@ -79,17 +86,19 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
     const file = e.target.files?.[0];
     if (file) {
       // TODO: Implement file upload to n8n webhook
-      console.log('File selected:', file);
+      console.log("File selected:", file);
       // For now, just add a message indicating file was attached
       addMessage(conversationId, {
-        role: 'user',
+        role: "user",
         content: `[File attached: ${file.name}]`,
-        attachments: [{
-          id: crypto.randomUUID(),
-          name: file.name,
-          type: file.type,
-          size: file.size,
-        }],
+        attachments: [
+          {
+            id: crypto.randomUUID(),
+            name: file.name,
+            type: file.type,
+            size: file.size,
+          },
+        ],
       });
     }
   };
@@ -108,31 +117,31 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
       };
 
       mediaRecorder.onstop = () => {
-        const audioBlob = new Blob(chunks, { type: 'audio/webm' });
+        const audioBlob = new Blob(chunks, { type: "audio/webm" });
         const audioUrl = URL.createObjectURL(audioBlob);
-        
+
         // TODO: Send audio to n8n webhook for processing
-        console.log('Audio recorded:', audioUrl);
-        
+        console.log("Audio recorded:", audioUrl);
+
         // For now, just add a message indicating audio was recorded
         addMessage(conversationId, {
-          role: 'user',
-          content: '[Voice message recorded]',
+          role: "user",
+          content: "[Voice message recorded]",
           audio: {
             id: crypto.randomUUID(),
-            mime: 'audio/webm',
+            mime: "audio/webm",
             durationMs: 0,
             blobUrl: audioUrl,
           },
         });
 
-        stream.getTracks().forEach(track => track.stop());
+        stream.getTracks().forEach((track) => track.stop());
       };
 
       mediaRecorder.start();
       setIsRecording(true);
     } catch (error) {
-      console.error('Error accessing microphone:', error);
+      console.error("Error accessing microphone:", error);
     }
   };
 
@@ -162,8 +171,18 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
             className="p-2 text-text-muted hover:text-text hover:bg-surface rounded-lg transition-colors"
             disabled={isLoading || !isOnline}
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
+            <svg
+              className="w-5 h-5"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13"
+              />
             </svg>
           </button>
 
@@ -185,8 +204,8 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
             onClick={toggleRecording}
             className={`p-2 rounded-lg transition-colors ${
               isRecording
-                ? 'text-red-500 bg-red-50 hover:bg-red-100'
-                : 'text-text-muted hover:text-text hover:bg-surface'
+                ? "text-red-500 bg-red-50 hover:bg-red-100"
+                : "text-text-muted hover:text-text hover:bg-surface"
             }`}
             disabled={isLoading || !isOnline}
           >
@@ -195,8 +214,18 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
                 <rect x="6" y="6" width="12" height="12" rx="2" />
               </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"
+                />
               </svg>
             )}
           </button>
@@ -208,13 +237,38 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
             className="p-2 bg-primary text-white rounded-lg hover:bg-primary/90 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             {isLoading ? (
-              <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" className="opacity-25" />
-                <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" className="opacity-75" />
+              <svg
+                className="w-5 h-5 animate-spin"
+                fill="none"
+                viewBox="0 0 24 24"
+              >
+                <circle
+                  cx="12"
+                  cy="12"
+                  r="10"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  className="opacity-25"
+                />
+                <path
+                  fill="currentColor"
+                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                  className="opacity-75"
+                />
               </svg>
             ) : (
-              <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
+              <svg
+                className="w-5 h-5"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"
+                />
               </svg>
             )}
           </button>
