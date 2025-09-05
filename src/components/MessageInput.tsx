@@ -32,10 +32,8 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
       });
 
       try {
-        const webhookUrl =
-          "http://localhost:5678/webhook-test/ff96b6c0-26c1-491c-ba37-5f97bf21871e";
-
-        const response = await fetch(webhookUrl, {
+        // Send message to backend server which will proxy to n8n
+        const response = await fetch("/api/chat", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
@@ -47,15 +45,16 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
         });
 
         if (response.ok) {
-          const data = await response.text();
+          const data = await response.json();
           addMessage(conversationId, {
             role: "assistant",
             content:
-              data ||
+              data.message ||
               "Sorry, I didn't receive a proper response. Please try again.",
           });
         } else {
-          throw new Error("Network response was not ok");
+          const errorData = await response.json().catch(() => ({ error: "Unknown error" }));
+          throw new Error(errorData.error || "Network response was not ok");
         }
       } catch (error) {
         console.error("Error sending message:", error);
