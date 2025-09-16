@@ -35,9 +35,9 @@ app.post('/api/chat', async (req, res) => {
       return res.status(400).json({ error: 'Message is required' });
     }
 
-    //const n8nWebhookUrl = process.env.N8N_WEBHOOK_URL;
+    const n8nWebhookUrl = process.env.N8N_WEBHOOK_URL;
     
-    if (!N8N_WEBHOOK_URL) {
+    if (!n8nWebhookUrl) {
       console.error('N8N_WEBHOOK_URL environment variable not set');
       return res.status(500).json({ error: 'Automation system not configured' });
     }
@@ -45,7 +45,7 @@ app.post('/api/chat', async (req, res) => {
     console.log(`Sending message to n8n: ${message}`);
     
     // Forward the request to n8n
-    const response = await fetch(N8N_WEBHOOK_URL, {
+    const response = await fetch(n8nWebhookUrl, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
