@@ -32,8 +32,8 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
       });
 
       try {
-        // Send message to backend server which will proxy to backend server
-        const response = await fetch("http://localhost:3001/api/chat", {
+        // Send message to backend server which will proxy to n8n
+        const response = await fetch("/api/chat", {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
