@@ -9,7 +9,7 @@ export default defineConfig({
     allowedHosts: [
       "68d116fd-56cf-4fce-a488-c222bcd4adc2-00-d7wl3mos5jfj.janeway.replit.dev",
       "all",
-      "68d116fd-56cf-4fce-a488-c222bcd4adc2-00-d7wl3mos5jfj.janeway.repl.co",
+      "68d116fd-56cf-4fce-a488-c222bcd4adc2-00-d7wl3mos5jfj.janeway.repl.co"
     ],
     proxy: {
       "/api": {
