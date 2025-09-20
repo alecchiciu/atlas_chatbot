@@ -73,14 +73,17 @@ app.post("/api/chat", async (req, res) => {
     let messageContent;
     try {
       const jsonResponse = JSON.parse(result);
+      console.log('Parsed JSON response:', JSON.stringify(jsonResponse, null, 2));
       
       // Handle array response with output key: [{"output": "text"}]
       if (Array.isArray(jsonResponse) && jsonResponse.length > 0 && jsonResponse[0].output) {
         messageContent = jsonResponse[0].output;
+        console.log('Extracted from array.output:', messageContent);
       } 
       // Handle direct object response with output key: {"output": "text"}
       else if (jsonResponse.output) {
         messageContent = jsonResponse.output;
+        console.log('Extracted from object.output:', messageContent);
       }
       // Extract the actual message content from other common JSON response formats
       else {
@@ -90,12 +93,15 @@ app.post("/api/chat", async (req, res) => {
                         jsonResponse.content || 
                         jsonResponse.reply ||
                         result; // fallback to raw result if no known key found
+        console.log('Extracted from fallback logic:', messageContent);
       }
     } catch (parseError) {
       // If it's not JSON, use the raw result as-is
       console.log('Response is not JSON, using as plain text');
       messageContent = result;
     }
+
+    console.log('Final message content being sent:', messageContent);
 
     res.json({
       message: messageContent || "Thank you for your message. How else can I help you?",
