@@ -69,19 +69,8 @@ app.post("/api/chat", async (req, res) => {
     const result = await response.text();
     console.log(`Received response from n8n: ${result}`);
 
-    // Parse the JSON response and extract the output value
-    let finalMessage;
-    try {
-      const parsedResult = JSON.parse(result);
-      // Extract just the text from the 'output' field
-      finalMessage = parsedResult.output || result;
-    } catch (parseError) {
-      // If it's not JSON, use the raw text
-      finalMessage = result;
-    }
-
     res.json({
-      message: finalMessage || "Thank you for your message. How else can I help you?",
+      message: result || "Thank you for your message. How else can I help you?",
       conversationId,
     });
   } catch (error) {
