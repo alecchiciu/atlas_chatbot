@@ -40,6 +40,8 @@ export type UserProfile = {
   name: string;
   email: string;
   team: "Atlas CNB";
+  uid?: string;
+  emailVerified?: boolean;
 };
 
 export type AppStore = {
@@ -51,6 +53,7 @@ export type AppStore = {
   
   // Actions
   setUser: (user: UserProfile | null) => void;
+  setConversations: (conversations: Conversation[]) => void;
   createConversation: () => string;
   setActiveConversation: (id: string | null) => void;
   addMessage: (conversationId: string, message: Omit<ChatMessage, 'id' | 'createdAt'>) => void;

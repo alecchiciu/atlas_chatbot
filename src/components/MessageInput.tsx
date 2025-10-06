@@ -37,6 +37,7 @@ const MessageInput = ({ conversationId }: MessageInputProps) => {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
+            ...(window as any).__AUTH_TOKEN__ ? { Authorization: `Bearer ${(window as any).__AUTH_TOKEN__}` } : {},
           },
           body: JSON.stringify({
             message: userMessage,

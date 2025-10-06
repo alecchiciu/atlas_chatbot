@@ -1,15 +1,17 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AppStore, Conversation, ChatMessage, UserProfile } from '../types';
+import { saveConversation, deleteConversationRemote } from '../lib/api';
 
 const useAppStore = create<AppStore>()(
   persist(
-    (set) => ({
+    (set, get) => ({
       user: null,
       conversations: [],
       activeConversationId: null,
       sidebarOpen: true,
       isOnline: navigator.onLine,
+      setConversations: (conversations: Conversation[]) => set({ conversations }),
 
       setUser: (user: UserProfile | null) => set({ user }),
 
@@ -29,6 +31,9 @@ const useAppStore = create<AppStore>()(
           activeConversationId: id,
         }));
         
+        // Persist to backend
+        saveConversation(id, newConversation).catch(() => {});
+
         return id;
       },
 
@@ -55,6 +60,8 @@ const useAppStore = create<AppStore>()(
               : conv
           ),
         }));
+        const conv = get().conversations.find(c => c.id === conversationId);
+        if (conv) saveConversation(conversationId, conv).catch(() => {});
       },
 
       updateMessage: (conversationId: string, messageId: string, content: string) => {
@@ -71,6 +78,8 @@ const useAppStore = create<AppStore>()(
               : conv
           ),
         }));
+        const conv = get().conversations.find(c => c.id === conversationId);
+        if (conv) saveConversation(conversationId, conv).catch(() => {});
       },
 
       deleteConversation: (id: string) => {
@@ -78,6 +87,7 @@ const useAppStore = create<AppStore>()(
           conversations: state.conversations.filter((conv) => conv.id !== id),
           activeConversationId: state.activeConversationId === id ? null : state.activeConversationId,
         }));
+        deleteConversationRemote(id).catch(() => {});
       },
 
       updateConversationTitle: (id: string, title: string) => {
@@ -88,6 +98,8 @@ const useAppStore = create<AppStore>()(
               : conv
           ),
         }));
+        const conv = get().conversations.find(c => c.id === id);
+        if (conv) saveConversation(id, conv).catch(() => {});
       },
 
       setSidebarOpen: (open: boolean) => set({ sidebarOpen: open }),

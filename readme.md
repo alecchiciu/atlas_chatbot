@@ -17,6 +17,9 @@
   - `N8N_WEBHOOK_URL` (string)  
   - `APP_NAME="Atlas CNB Chat"`  
   - `TEAM_NAME="Atlas CNB"`
+  - `VITE_FIREBASE_API_KEY`, `VITE_FIREBASE_AUTH_DOMAIN`, `VITE_FIREBASE_PROJECT_ID`, `VITE_FIREBASE_APP_ID`, `VITE_FIREBASE_MESSAGING_SENDER_ID`
+  - `MONGODB_URI`, `MONGODB_DB`
+  - `FIREBASE_ADMIN_PROJECT_ID`, `FIREBASE_ADMIN_CLIENT_EMAIL`, `FIREBASE_ADMIN_PRIVATE_KEY` (escape newlines with \n)
 - **Hosting:** Replit Node web server; static build via Express.
 
 ---
